@@ -1,8 +1,21 @@
 [gd_scene format=3 uid="uid://77c1aepuku1t"]
 
 [ext_resource type="PackedScene" uid="uid://r54amqnh7i12" path="res://Scenes/character_animation.tscn" id="1_l756w"]
+[ext_resource type="PackedScene" uid="uid://b40h87syvgx8f" path="res://Scenes/background.tscn" id="2_pu3va"]
+[ext_resource type="PackedScene" uid="uid://5c5xvt20l52q" path="res://Scenes/interactable.tscn" id="3_6j5ir"]
+[ext_resource type="PackedScene" uid="uid://dggs607acpb2j" path="res://Scenes/dialouge_ui.tscn" id="4_mgc0q"]
 
 [node name="Main-Game" type="Node2D" unique_id=1763100139]
 
-[node name="Node2D" parent="." unique_id=635082643 instance=ExtResource("1_l756w")]
+[node name="Background" parent="." unique_id=1001133212 instance=ExtResource("2_pu3va")]
+position = Vector2(92.99999, 47.000004)
+scale = Vector2(5.854881, 3.2982676)
+
+[node name="interactable" parent="." unique_id=1857321489 instance=ExtResource("3_6j5ir")]
+position = Vector2(185, 236)
+
+[node name="DialougeUI" parent="." unique_id=256293637 instance=ExtResource("4_mgc0q")]
+
+[node name="Node2D" parent="." unique_id=635082643 node_paths=PackedStringArray("dialogue_ui") instance=ExtResource("1_l756w")]
 position = Vector2(35, 28)
+dialogue_ui = NodePath("../DialougeUI")

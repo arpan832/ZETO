@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b40h87syvgx8f"]
+
+[ext_resource type="Texture2D" uid="uid://boeswt26n2anc" path="res://Character_assets_sprite/map.png" id="1_sn1xx"]
+
+[node name="Background" type="Node2D" unique_id=1001133212]
+
+[node name="Map" type="Sprite2D" parent="." unique_id=1416900122]
+position = Vector2(454.99997, 336.00003)
+scale = Vector2(3.824816, 1.6619794)
+texture = ExtResource("1_sn1xx")
+
+[node name="Area2D" type="StaticBody2D" parent="." unique_id=1828521603]
+position = Vector2(996, -295)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=1602601464]
+polygon = PackedVector2Array(53, 96, 176, 101, 183, 1162, -1281, 1156, -1280, 81, -1291, -44, -1563, -44, -1559, 1187, -658, 1331, 408, 1286, 393, -177, -1461, -230, -1273, 85)

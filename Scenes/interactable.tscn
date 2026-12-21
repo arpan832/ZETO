@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://5c5xvt20l52q"]
+
+[ext_resource type="Script" uid="uid://b8rhaf548dy51" path="res://Scripts/interactable.gd" id="1_8s6bd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_63h0o"]
+size = Vector2(55, 50)
+
+[node name="interactable" type="Area2D" unique_id=1857321489]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_8s6bd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1733904470]
+position = Vector2(4.5, -3)
+shape = SubResource("RectangleShape2D_63h0o")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=211764478]
+offset_left = -13.0
+offset_top = -25.0
+offset_right = 27.0
+offset_bottom = 15.0
+color = Color(1, 0.10980392, 1, 1)

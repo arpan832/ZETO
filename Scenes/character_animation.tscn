@@ -116,7 +116,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"down",
-"speed": 6.0
+"speed": 12.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -153,27 +153,38 @@ animations = [{
 }],
 "loop": 1,
 "name": &"up",
-"speed": 5.0
+"speed": 12.0
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_63h0o"]
 radius = 6.8473754
 
-[node name="character" type="Node2D" unique_id=1637867743]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_63h0o"]
+size = Vector2(127, 194)
+
+[node name="character" type="CharacterBody2D" unique_id=1461192906]
+script = ExtResource("2_j1fgs")
 
 [node name="left_and_right_animation" type="AnimatedSprite2D" parent="." unique_id=697501392]
 position = Vector2(504.325, 318)
 scale = Vector2(4.278125, 3.9166665)
 sprite_frames = SubResource("SpriteFrames_63h0o")
-animation = &"left"
+animation = &"down"
 autoplay = "left"
-script = ExtResource("2_j1fgs")
 
-[node name="Area2D" type="Area2D" parent="left_and_right_animation" unique_id=618873138]
-position = Vector2(-109.04279, -79.42269)
-scale = Vector2(0.21173356, 0.24742268)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="left_and_right_animation/Area2D" unique_id=1583621608]
-position = Vector2(512, 341.00003)
-scale = Vector2(4.722916, 4.041666)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1583621608]
+position = Vector2(502.99997, 345.00003)
+scale = Vector2(4.2781243, 3.9166658)
 shape = SubResource("CircleShape2D_63h0o")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=500150564]
+position = Vector2(487.21872, 322.5464)
+scale = Vector2(0.99999994, 0.9999999)
+
+[node name="InteractionZone" type="Area2D" parent="." unique_id=986616591]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionZone" unique_id=1686641466]
+position = Vector2(503, 328)
+shape = SubResource("RectangleShape2D_63h0o")
